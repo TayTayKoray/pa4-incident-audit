@@ -11,6 +11,7 @@ def parse_line(line):
 
     A line looks like: 2026-11-30T10:00:00 sw-core-01 up 12.5
     """
+
     parts = line.split()
     return {
         "time": parts[0],
@@ -26,6 +27,8 @@ def read_log(text):
     for line in text.splitlines():
         line = line.strip()
         if not line:
+            continue
+        if line.startswith("#"):
             continue
         records.append(parse_line(line))
     return records
